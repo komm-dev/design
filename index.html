@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kommunication — дизайнер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #EDE8DF;
+    --cream-dark: #E0D9CE;
+    --black: #0f0f0e;
+    --charcoal: #1e1d1b;
+    --stone: #7a7568;
+    --muted: #b0aa9e;
+    --accent: #C1612A;
+    --border: rgba(15,15,14,0.1);
+    --border-strong: rgba(15,15,14,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--stone);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 7rem 3rem 6rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 700;
+    color: var(--charcoal);
+    opacity: 0.45;
+  }
+
+  .hero h1 .dot { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--stone);
+    max-width: 480px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--black);
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 13px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .hero-cta:hover { opacity: 0.82; }
+
+  .hero-cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border-strong);
+    color: var(--stone);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    padding: 12px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    margin-left: 12px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .hero-cta-ghost:hover { border-color: var(--black); color: var(--black); }
+
+  /* big bg text */
+  .hero-bg-text {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 18vw;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(15,15,14,0.06);
+    user-select: none;
+    pointer-events: none;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1px;
+    background: var(--muted);
+  }
+
+  /* ── SERVICES GRID ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  @media (max-width: 560px) { .services-grid { grid-template-columns: 1fr; } }
+
+  .service-card {
+    background: var(--cream);
+    padding: 2rem 2rem 2.25rem;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: var(--cream-dark); }
+
+  .service-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.02em;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .about-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+  }
+  .about-left h2 em { font-style: italic; opacity: 0.38; color: var(--charcoal); }
+
+  .about-right p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── CONTACT ── */
+  .contact-block {
+    background: var(--black);
+    border-radius: 24px;
+    padding: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .contact-block h2 em { font-style: italic; opacity: 0.45; }
+  .contact-block h2 .dot { color: var(--accent); }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 14px 30px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .contact-btn:hover { opacity: 0.85; }
+
+  /* ── SETUP ── */
+  .setup-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 640px) {
+    .setup-section { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+  }
+
+  .setup-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .setup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    color: var(--black);
+  }
+
+  .setup-img-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .setup-img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.75rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer .f-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1rem;
+    color: var(--black);
+    letter-spacing: -0.02em;
+  }
+  footer .f-logo span { color: var(--accent); }
+
+  footer p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">kommunication<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#contact">Контакт</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">k.</div>
+  <div class="hero-eyebrow">дизайнер · начало пути</div>
+  <h1>Дизайн,<br>который <em>говорит</em><span class="dot">.</span></h1>
+  <p class="hero-desc">
+    Визуальные решения для тех, кто хочет быть замеченным. Брендинг, айдентика, графика — с нуля и с душой.
+  </p>
+  <a class="hero-cta" href="#contact">Начать проект</a>
+  <a class="hero-cta-ghost" href="#services">Что я делаю</a>
+</div>
+
+<hr class="divider">
+
+<!-- SERVICES -->
+<div class="section" id="services">
+  <div class="section-label">Услуги</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <h3>Брендинг</h3>
+      <p>Логотип, фирменный стиль и айдентика — всё, что делает бренд узнаваемым с первого взгляда.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <h3>Графический дизайн</h3>
+      <p>Постеры, обложки, баннеры и всё, что должно притягивать взгляд и держать его.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <h3>Социальные сети</h3>
+      <p>Визуальная концепция для Instagram, Telegram-каналов — контент, у которого есть характер.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <h3>Типографика</h3>
+      <p>Подбор шрифтов, вёрстка и работа с текстом как с дизайн-элементом, а не просто наполнителем.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <h3>Презентации</h3>
+      <p>Слайды, которые не стыдно показать инвестору или клиенту. Чисто, ясно, убедительно.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <h3>И многое другое</h3>
+      <p>Если это про визуальную коммуникацию — я это сделаю. Просто напиши.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="section-label">Обо мне</div>
+  <div class="about-grid">
+    <div class="about-left">
+      <h2>Молодой.<br><span style="font-style:italic;color:var(--black);">Голодный</span><span style="color:var(--accent);">.</span><br>Дизайнер.</h2>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">∞<span>.</span></div>
+          <div class="stat-label">идей в голове</div>
+        </div>
+        <div>
+          <div class="stat-num">1<span>.</span></div>
+          <div class="stat-label">путь начат</div>
+        </div>
+        <div>
+          <div class="stat-num">0<span>.</span></div>
+          <div class="stat-label">компромиссов со вкусом</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <p>Меня зовут kommunication — и это не просто ник. Это манифест. Дизайн для меня — это язык, на котором бренды разговаривают с людьми.</p>
+      <p>Я только в начале пути, но у меня есть то, что не купишь с опытом: незашоренный взгляд, желание удивлять и привычка думать о деталях.</p>
+      <p>Каждый проект — это шанс сказать что-то новое. Я его не упускаю.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+  <div class="contact-block">
+    <h2>Есть проект?<br><em>Давай сделаем</em><span class="dot">.</span></h2>
+    <a class="contact-btn" href="https://t.me/a12ccept">Написать в Telegram</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">kommunication<span>.</span></div>
+  <p>© 2026 · Все права защищены</p>
+</footer>
+
+<script>
+  const targets = document.querySelectorAll('.section, .contact-block, nav, .hero');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  targets.forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const navH = document.querySelector('nav').offsetHeight;
+      const top = target.getBoundingClientRect().top + window.scrollY - navH - 16;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
